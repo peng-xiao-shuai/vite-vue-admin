@@ -229,10 +229,6 @@ export const useData = <Row = any>() => {
     })
   })
 
-  const toggleColumn = (key: string) => {
-    columnVisibility[key] = !columnVisibility[key]
-  }
-
   const resetColumns = () => {
     Object.keys(columnVisibility).forEach((key) => {
       columnVisibility[key] = true
@@ -246,7 +242,7 @@ export const useData = <Row = any>() => {
 
   const powerfulTableData: PowerfulTableData = reactive({
     list: [],
-    header: header.value,
+    header: [],
     total: 0,
     listQuery: {
       pageNum: savedListState.pageNum || 1,
@@ -280,7 +276,6 @@ export const useData = <Row = any>() => {
     isSearchExpanded,
     columnVisibility,
     columnOptions,
-    toggleColumn,
     resetColumns,
     saveListState,
   }

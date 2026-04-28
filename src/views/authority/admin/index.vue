@@ -60,32 +60,35 @@
         </div>
 
         <div class="table-toolbar">
-          <el-dropdown trigger="click" @command="handleColumnCommand">
-            <el-button type="default" size="small">
-              <el-icon><Setting /></el-icon>
-              列设置
-              <el-icon class="el-icon--right"><ArrowDown /></el-icon>
-            </el-button>
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item
-                  v-for="col in columnOptions"
-                  :key="col.value"
-                  :command="col.value"
-                >
-                  <el-checkbox
-                    :model-value="columnVisibility[col.value]"
-                    :label="col.value"
-                  >
-                    {{ col.label }}
-                  </el-checkbox>
-                </el-dropdown-item>
-                <el-dropdown-item divided @click.stop="resetColumns">
-                  重置列
-                </el-dropdown-item>
-              </el-dropdown-menu>
+          <el-popover placement="bottom" width="200" trigger="click">
+            <template #reference>
+              <el-button type="default" size="small">
+                <el-icon><Setting /></el-icon>
+                列设置
+                <el-icon class="el-icon--right"><ArrowDown /></el-icon>
+              </el-button>
             </template>
-          </el-dropdown>
+            <div class="column-settings">
+              <el-checkbox
+                v-for="col in columnOptions"
+                :key="col.value"
+                v-model="columnVisibility[col.value]"
+                :label="col.value"
+                style="display: flex; margin-bottom: 8px"
+              >
+                {{ col.label }}
+              </el-checkbox>
+              <el-divider style="margin: 10px 0" />
+              <el-button
+                type="primary"
+                size="small"
+                @click="resetColumns"
+                style="width: 100%"
+              >
+                重置列
+              </el-button>
+            </div>
+          </el-popover>
         </div>
       </div>
 
@@ -161,7 +164,6 @@ const {
   isSearchExpanded,
   columnVisibility,
   columnOptions,
-  toggleColumn,
   resetColumns,
   saveListState,
 } = useData()
@@ -204,10 +206,6 @@ const handleSortChange = (e: { prop: string; order: string | null }) => {
   powerfulTableData.listQuery.sortProp = e.prop || ''
   powerfulTableData.listQuery.sortOrder = e.order || ''
   getList()
-}
-
-const handleColumnCommand = (command: string) => {
-  toggleColumn(command)
 }
 
 onMounted(() => {
